@@ -16,7 +16,7 @@ cp app/build_native/libjni_pckeyboard.so app/src/main/jniLibs/arm64-v8a/
 
 echo "--- 3. Building APK using Gradle ---"
 # We skip the externalNativeBuild in Gradle because we built it manually
-gradle assembleDebug
+./gradlew assembleDebug
 
 echo ""
 echo "--- Build Finished Successfully! ---"
