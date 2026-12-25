@@ -400,7 +400,7 @@ public class Keyboard {
                     keyboard.mDisplayHeight, parent.defaultHeight);
             realHeight -= parent.parent.mVerticalPad;
             height = Math.round(realHeight);
-            this.y += parent.parent.mVerticalPad / 2;
+            this.y += Math.round(parent.parent.mVerticalPad / 2f);
             realGap = getDimensionOrFraction(a,
                     R.styleable.Keyboard_horizontalGap,
                     keyboard.mDisplayWidth, parent.defaultHorizontalGap);
