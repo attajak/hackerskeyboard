@@ -238,9 +238,9 @@ Dictionary::addWordBigram(unsigned short *word, int length, int frequency)
                (char*) mBigramFreq + insertAt * sizeof(mBigramFreq[0]),
                (mMaxBigrams - insertAt - 1) * sizeof(mBigramFreq[0]));
         mBigramFreq[insertAt] = frequency;
-        memmove((char*) mBigramChars + (insertAt + 1) * mMaxWordLength * sizeof(short),
-               (char*) mBigramChars + (insertAt    ) * mMaxWordLength * sizeof(short),
-               (mMaxBigrams - insertAt - 1) * sizeof(short) * mMaxWordLength);
+        memmove((char*) mBigramChars + ((size_t)(insertAt + 1) * (size_t)mMaxWordLength) * sizeof(short),
+               (char*) mBigramChars + ((size_t)(insertAt    ) * (size_t)mMaxWordLength) * sizeof(short),
+               ((size_t)mMaxBigrams - (size_t)insertAt - 1) * sizeof(short) * (size_t)mMaxWordLength);
         unsigned short *dest = mBigramChars + (insertAt    ) * mMaxWordLength;
         while (length--) {
             *dest++ = *word++;
