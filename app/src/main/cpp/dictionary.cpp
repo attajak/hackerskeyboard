@@ -198,8 +198,8 @@ Dictionary::addWord(unsigned short *word, int length, int frequency)
                (char*) mFrequencies + insertAt * sizeof(mFrequencies[0]),
                (mMaxWords - insertAt - 1) * sizeof(mFrequencies[0]));
         mFrequencies[insertAt] = frequency;
-        memmove((char*) mOutputChars + (insertAt + 1) * mMaxWordLength * sizeof(short),
-               (char*) mOutputChars + (insertAt    ) * mMaxWordLength * sizeof(short),
+        memmove((char*) mOutputChars + (static_cast<size_t>(insertAt + 1) * mMaxWordLength) * sizeof(short),
+               (char*) mOutputChars + (static_cast<size_t>(insertAt    ) * mMaxWordLength) * sizeof(short),
                (mMaxWords - insertAt - 1) * sizeof(short) * mMaxWordLength);
         unsigned short *dest = mOutputChars + (insertAt    ) * mMaxWordLength;
         while (length--) {
